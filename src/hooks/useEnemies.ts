@@ -12,14 +12,21 @@ const START_INTERVAL = 2400;
 const MIN_INTERVAL = 600;
 const DECAY = 0.98;
 const FALL_DURATION = 8000;
+const WORDS_TO_MAX_DIFFICULTY = 100;
 
 export function useEnemies(isRunning = true) {
   const [enemies, setEnemies] = useState<EnemyType[]>([]);
 
-  const spawnEnemy = useCallback(() => {
+  const spawnEnemy = useCallback((progress = 0) => {
+    const word = getRandomWord(progress);
     setEnemies((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), word: getRandomWord(), x: Math.random() * 95, duration: FALL_DURATION },
+      {
+        id: crypto.randomUUID(),
+        word,
+        x: Math.random() * (95 - word.length * 1.5),
+        duration: FALL_DURATION,
+      },
     ]);
   }, []);
 
@@ -36,16 +43,18 @@ export function useEnemies(isRunning = true) {
 
   const clearEnemies = useCallback(() => {
     setEnemies([]);
-  },[])
+  }, []);
 
   useEffect(() => {
-    if(!isRunning) return;
+    if (!isRunning) return;
 
     let interval = START_INTERVAL;
+    let spawned = 0;
     let timeout: ReturnType<typeof setTimeout>;
 
     const tick = () => {
-      spawnEnemy();
+      spawnEnemy(spawned / WORDS_TO_MAX_DIFFICULTY);
+      spawned++;
       interval = Math.max(MIN_INTERVAL, interval * DECAY);
       timeout = setTimeout(tick, interval);
     };

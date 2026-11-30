@@ -1,7 +1,5 @@
 import { useEffect, useEffectEvent, useState } from "react";
-import { words } from "@/dictionary";
-
-const MAX = Math.max(...words.map((w) => w.length));
+import { MAX_WORD_LENGTH } from "@/dictionary";
 
 export function useTypedWord(onWord: (word: string) => boolean) {
   const [typedWord, setTypedWord] = useState("");
@@ -11,7 +9,7 @@ export function useTypedWord(onWord: (word: string) => boolean) {
 
     if (e.key === "Backspace") {
       setTypedWord((prev) => prev.slice(0, -1));
-    } else if (/^[a-z]$/i.test(e.key) && typedWord.length < MAX) {
+    } else if (/^[a-z]$/i.test(e.key) && typedWord.length < MAX_WORD_LENGTH) {
       const next = typedWord + e.key.toLowerCase();
       setTypedWord(onWord(next) ? "" : next);
     }

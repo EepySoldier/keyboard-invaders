@@ -1,11 +1,21 @@
-export default function Enemy({ word }: { word: string }) {
+type Props = {
+  word:string;
+  x:number;
+  duration: number;
+  onReachBottom: () => void;
+}
+
+export default function Enemy({ word,x,duration,onReachBottom }: Props) {
   return (
-    <div>
-      {[...word].map((letter, index) => (
-        <span className="uppercase" key={index}>
-          {letter}
-        </span>
-      ))}
-    </div>
+      <div
+          className="absolute uppercase"
+          style={{
+            left: `${x}%`,
+            animation: `fall ${duration}ms linear forwards`,
+          }}
+          onAnimationEnd={onReachBottom}
+      >
+        {word}
+      </div>
   );
 }

@@ -4,11 +4,14 @@ import { getRandomWord } from "@/lib/utils";
 export type EnemyType = {
   id: string;
   word: string;
+  x: number;
+  duration: number;
 };
 
 const START_INTERVAL = 2400;
 const MIN_INTERVAL = 600;
 const DECAY = 0.98;
+const FALL_DURATION = 8000;
 
 export function useEnemies(isRunning = true) {
   const [enemies, setEnemies] = useState<EnemyType[]>([]);
@@ -16,16 +19,24 @@ export function useEnemies(isRunning = true) {
   const spawnEnemy = useCallback(() => {
     setEnemies((prev) => [
       ...prev,
-      { id: crypto.randomUUID(), word: getRandomWord() },
+      { id: crypto.randomUUID(), word: getRandomWord(), x: Math.random() * 95, duration: FALL_DURATION },
     ]);
+  }, []);
+
+  const removeEnemy = useCallback((id: string) => {
+    setEnemies((prev) => prev.filter((enemy) => enemy.id !== id));
   }, []);
 
   function killEnemy(word: string) {
     const hit = enemies.find((enemy) => enemy.word === word);
     if (!hit) return false;
-    setEnemies((prev) => prev.filter((enemy) => enemy.id !== hit.id));
+    removeEnemy(hit.id);
     return true;
   }
+
+  const clearEnemies = useCallback(() => {
+    setEnemies([]);
+  },[])
 
   useEffect(() => {
     if(!isRunning) return;
@@ -43,5 +54,5 @@ export function useEnemies(isRunning = true) {
     return () => clearTimeout(timeout);
   }, [isRunning, spawnEnemy]);
 
-  return { enemies, spawnEnemy, killEnemy };
+  return { enemies, spawnEnemy, killEnemy, removeEnemy, clearEnemies };
 }

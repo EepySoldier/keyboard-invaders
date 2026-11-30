@@ -4,3 +4,8 @@ body {
   user-select: none;
   -webkit-user-select: none;
 }
+
+@keyframes fall {
+  from { top: 0;    transform: translateY(-100%); }
+  to   { top: 101%; transform: translateY(-100%); }
+}

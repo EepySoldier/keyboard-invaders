@@ -2,7 +2,7 @@ import Enemy from "@/components/Enemy";
 import AttackField from "@/components/AttackField";
 import { useTypedWord } from "@/hooks/useTypedWord";
 import { useEnemies } from "@/hooks/useEnemies";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useEffectEvent } from "react";
 import { getWordScore } from "@/lib/utils";
 import { useRunTimer } from "@/hooks/useRunTimer";
 
@@ -18,15 +18,6 @@ export default function App() {
 
   const [elapsedMs, resetTimer] = useRunTimer(isActive);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.repeat || !isRunning) return;
-      setIsPaused((p) => !p);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isRunning]);
-
   const { enemies, killEnemy, removeEnemy, clearEnemies } = useEnemies(isActive);
 
   const handleWord = (word: string): boolean => {
@@ -36,7 +27,10 @@ export default function App() {
     return killed;
   };
 
-  const [typedWord] = useTypedWord({ onWord: handleWord, isRunning: isActive });
+  const [typedWord, setTypedWord] = useTypedWord({
+    onWord: handleWord,
+    isRunning: isActive,
+  });
 
   const handleReachBottom = (id: string, enemyWord: string) => {
     removeEnemy(id);
@@ -55,13 +49,31 @@ export default function App() {
     setHealth(MAX_HEALTH);
     setScore(0);
     resetTimer();
+    setTypedWord("");
+    setIsPaused(false);
   };
+
+  const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (e.repeat || !isRunning) return;
+
+    if (e.key === "Escape") {
+      setIsPaused((p) => !p);
+    } else if (isPaused && e.key.toLowerCase() === "r" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      handleGameRestart();
+    }
+  });
+
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => onKeyDown(e);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
 
   const isWrong =
     typedWord.length > 0 && !enemies.some((e) => e.word.toLowerCase().startsWith(typedWord));
 
   return (
-    <main className={`game${isPaused ? "paused" : ""}`}>
+    <main className={`game ${isPaused ? "paused" : ""}`}>
       <div className="hud">
         <span>Health: {health}</span>
         <div className="hud-right">
@@ -84,7 +96,12 @@ export default function App() {
         <AttackField word={typedWord} isWrong={isWrong} />
       </div>
 
-      {isPaused && <div className="pause">Paused</div>}
+      {isPaused && (
+        <div className="pause">
+          Paused
+          <span className="hint">Press R to restart</span>
+        </div>
+      )}
 
       {!isRunning && (
         <div className="game-over">

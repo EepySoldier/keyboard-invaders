@@ -10,9 +10,9 @@ type EnemyType = {
 
 const START_INTERVAL = 2400;
 const MIN_INTERVAL = 1000;
-const DECAY = 0.99;
+const DECAY = 0.98;
 const FALL_DURATION = 10000;
-const WORDS_TO_MAX_DIFFICULTY = 200;
+const WORDS_TO_MAX_DIFFICULTY = 150;
 
 export function useEnemies(isRunning = true) {
   const [enemies, setEnemies] = useState<EnemyType[]>([]);

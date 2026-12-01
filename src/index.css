@@ -178,11 +178,20 @@ body {
   position: absolute;
   inset: 0;
   z-index: 2;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
   background: color-mix(in srgb, var(--bg) 40%, transparent);
   backdrop-filter: blur(0.25em);
   font-size: 2em;
   text-transform: uppercase;
   letter-spacing: 0.15em;
+}
+
+.pause .hint {
+  font-size: 0.4em;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
 }

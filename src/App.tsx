@@ -25,9 +25,9 @@ export default function App() {
 
   const [typedWord] = useTypedWord({ onWord: handleWord, isRunning });
 
-  const handleReachBottom = (id: string) => {
+  const handleReachBottom = (id: string, enemyWord: string) => {
     removeEnemy(id);
-    setHealth((health) => Math.max(0, health - 1));
+    setHealth((health) => Math.max(0, health - enemyWord.length));
   };
 
   const handleGameRestart = () => {
@@ -48,7 +48,7 @@ export default function App() {
           word={enemy.word}
           x={enemy.x}
           duration={enemy.duration}
-          onReachBottom={() => handleReachBottom(enemy.id)}
+          onReachBottom={() => handleReachBottom(enemy.id, enemy.word)}
         />
       ))}
 
@@ -58,7 +58,7 @@ export default function App() {
 
       {!isRunning && (
         <div className="game-over">
-          Game Over{" "}
+          Game Over <span className="text-5xl">final score: {score}</span>
           <button
             className="hover:cursor-pointer bg-slate-800 p-2"
             onClick={handleGameRestart}

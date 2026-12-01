@@ -46,6 +46,11 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.hud-right {
+  display: flex;
+  gap: 1.5em;
+}
+
 .enemy {
   position: absolute;
   font-size: 1.1em;
@@ -163,4 +168,21 @@ body {
 .btn:hover {
   background: var(--ink);
   color: var(--bg);
+}
+
+.paused .enemy {
+  animation-play-state: paused !important;
+}
+
+.pause {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg) 40%, transparent);
+  backdrop-filter: blur(0.25em);
+  font-size: 2em;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
 }

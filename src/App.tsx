@@ -35,6 +35,10 @@ export default function App() {
     setHealth(MAX_HEALTH);
   };
 
+  const isWrong =
+    typedWord.length > 0 &&
+    !enemies.some((e) => e.word.toLowerCase().startsWith(typedWord));
+
   return (
     <main className="game">
       <div className="hud">
@@ -53,16 +57,13 @@ export default function App() {
       ))}
 
       <div className="attack">
-        <AttackField word={typedWord} />
+        <AttackField word={typedWord} isWrong={isWrong} />
       </div>
 
       {!isRunning && (
         <div className="game-over">
-          Game Over <span className="text-5xl">final score: {score}</span>
-          <button
-            className="hover:cursor-pointer bg-slate-800 p-2"
-            onClick={handleGameRestart}
-          >
+          Game Over <span className="score">final score: {score}</span>
+          <button className="btn" onClick={handleGameRestart}>
             TRY AGAIN
           </button>{" "}
         </div>

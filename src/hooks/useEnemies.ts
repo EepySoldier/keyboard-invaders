@@ -9,8 +9,8 @@ export type EnemyType = {
 };
 
 const START_INTERVAL = 2400;
-const MIN_INTERVAL = 600;
-const DECAY = 0.98;
+const MIN_INTERVAL = 800;
+const DECAY = 0.99;
 const FALL_DURATION = 10000;
 const WORDS_TO_MAX_DIFFICULTY = 100;
 

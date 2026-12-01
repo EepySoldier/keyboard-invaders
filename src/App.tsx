@@ -33,6 +33,7 @@ export default function App() {
   const handleGameRestart = () => {
     clearEnemies();
     setHealth(MAX_HEALTH);
+    setScore(0);
   };
 
   const isWrong =

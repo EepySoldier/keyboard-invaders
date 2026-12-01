@@ -1,8 +1,55 @@
 @import "tailwindcss";
 
+:root {
+  --bg: #161615;
+  --ink: #e8e5de;
+  --line: color-mix(in srgb, var(--ink) 20%, transparent);
+  --ratio: 1.6;
+}
+
 body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.game {
+  --w: min(100vw - 2rem, (100dvh - 2rem) * var(--ratio), 64rem);
+  position: relative;
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  font-size: max(10px, calc(var(--w) / 50));
+}
+
+.hud {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75em 1em;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.enemy {
+  position: absolute;
+  font-size: 1.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 @keyframes fall {
@@ -14,4 +61,49 @@ body {
     top: 101%;
     transform: translateY(-100%);
   }
+}
+
+.attack {
+  position: absolute;
+  bottom: 1.25em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.attack-field {
+  min-height: 1.6em;
+  line-height: 1.6em;
+  border-bottom: 1px solid var(--ink);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.attack-field::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.game-over {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  font-size: 2em;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
 }

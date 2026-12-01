@@ -27,7 +27,7 @@ export default function App() {
     return killed;
   };
 
-  const [typedWord] = useTypedWord(handleWord);
+  const [typedWord] = useTypedWord({ onWord: handleWord, isRunning });
 
   const handleReachBottom = (id: string) => {
     removeEnemy(id);
@@ -35,8 +35,8 @@ export default function App() {
   };
 
   return (
-    <main className="relative mx-auto my-auto w-full max-w-5xl h-150 overflow-hidden p-8 border-2">
-      <div className="flex justify-between">
+    <main className="game">
+      <div className="hud">
         <span>Health: {health}</span>
         <span>Score: {score}</span>
       </div>
@@ -51,15 +51,11 @@ export default function App() {
         />
       ))}
 
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
+      <div className="attack">
         <AttackField word={typedWord} />
       </div>
 
-      {!isRunning && (
-        <div className="absolute inset-0 grid place-items-center bg-black/60 text-white text-3xl">
-          Game Over
-        </div>
-      )}
+      {!isRunning && <div className="game-over">Game Over</div>}
     </main>
   );
 }

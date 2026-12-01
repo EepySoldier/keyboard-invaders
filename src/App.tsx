@@ -5,12 +5,7 @@ import { useEnemies } from "@/hooks/useEnemies";
 import { useState } from "react";
 import { getWordScore } from "@/lib/utils";
 
-export type EnemyType = {
-  id: string;
-  word: string;
-};
-
-const MAX_HEALTH = 3;
+const MAX_HEALTH = 100;
 
 export default function App() {
   const [score, setScore] = useState<number>(0);

@@ -1,7 +1,7 @@
 ﻿import { useState, useEffect, useCallback } from "react";
 import { getRandomWord } from "@/lib/utils";
 
-export type EnemyType = {
+type EnemyType = {
   id: string;
   word: string;
   x: number;

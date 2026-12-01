@@ -13,8 +13,7 @@ export default function App() {
   const [health, setHealth] = useState<number>(MAX_HEALTH);
   const isRunning = health > 0;
 
-  const { enemies, killEnemy, removeEnemy, clearEnemies } =
-    useEnemies(isRunning);
+  const { enemies, killEnemy, removeEnemy, clearEnemies } = useEnemies(isRunning);
 
   const handleWord = (word: string) => {
     if (!isRunning) return false;
@@ -37,8 +36,7 @@ export default function App() {
   };
 
   const isWrong =
-    typedWord.length > 0 &&
-    !enemies.some((e) => e.word.toLowerCase().startsWith(typedWord));
+    typedWord.length > 0 && !enemies.some((e) => e.word.toLowerCase().startsWith(typedWord));
 
   return (
     <main className="game">

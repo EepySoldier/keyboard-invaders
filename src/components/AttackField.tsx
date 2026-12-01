@@ -5,7 +5,7 @@ type Props = { word: string; isWrong: boolean };
 export default function AttackField({ word, isWrong }: Props) {
   return (
     <div
-      className={`attack-field${isWrong ? " wrong" : ""}`}
+      className={`attack-field${isWrong ? "wrong" : ""}`}
       style={{ width: `${MAX_WORD_LENGTH}ch` }}
     >
       <span key={word} className="typed">

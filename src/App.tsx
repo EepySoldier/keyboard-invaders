@@ -2,8 +2,9 @@ import Enemy from "@/components/Enemy";
 import AttackField from "@/components/AttackField";
 import { useTypedWord } from "@/hooks/useTypedWord";
 import { useEnemies } from "@/hooks/useEnemies";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { getWordScore } from "@/lib/utils";
+import { useRunTimer } from "@/hooks/useRunTimer";
 
 const MAX_HEALTH = 100;
 
@@ -12,37 +13,61 @@ export default function App() {
 
   const [health, setHealth] = useState<number>(MAX_HEALTH);
   const isRunning = health > 0;
+  const [isPaused, setIsPaused] = useState<boolean>(false);
+  const isActive = isRunning && !isPaused;
 
-  const { enemies, killEnemy, removeEnemy, clearEnemies } = useEnemies(isRunning);
+  const [elapsedMs, resetTimer] = useRunTimer(isActive);
 
-  const handleWord = (word: string) => {
-    if (!isRunning) return false;
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.repeat || !isRunning) return;
+      setIsPaused((p) => !p);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isRunning]);
+
+  const { enemies, killEnemy, removeEnemy, clearEnemies } = useEnemies(isActive);
+
+  const handleWord = (word: string): boolean => {
+    if (!isActive) return false;
     const killed = killEnemy(word);
     if (killed) setScore((s) => s + getWordScore(word));
     return killed;
   };
 
-  const [typedWord] = useTypedWord({ onWord: handleWord, isRunning });
+  const [typedWord] = useTypedWord({ onWord: handleWord, isRunning: isActive });
 
   const handleReachBottom = (id: string, enemyWord: string) => {
     removeEnemy(id);
     setHealth((health) => Math.max(0, health - enemyWord.length));
   };
 
+  const formatTime = (ms: number) => {
+    const total = Math.floor(ms / 1000);
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${String(s).padStart(2, "0")}`;
+  };
+
   const handleGameRestart = () => {
     clearEnemies();
     setHealth(MAX_HEALTH);
     setScore(0);
+    resetTimer();
   };
 
   const isWrong =
     typedWord.length > 0 && !enemies.some((e) => e.word.toLowerCase().startsWith(typedWord));
 
   return (
-    <main className="game">
+    <main className={`game${isPaused ? "paused" : ""}`}>
       <div className="hud">
         <span>Health: {health}</span>
-        <span>Score: {score}</span>
+        <div className="hud-right">
+          <span>Score: {score}</span>
+          <span>Time: {formatTime(elapsedMs)}</span>
+        </div>
       </div>
 
       {enemies.map((enemy) => (
@@ -58,6 +83,8 @@ export default function App() {
       <div className="attack">
         <AttackField word={typedWord} isWrong={isWrong} />
       </div>
+
+      {isPaused && <div className="pause">Paused</div>}
 
       {!isRunning && (
         <div className="game-over">

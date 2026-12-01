@@ -18,7 +18,8 @@ export default function App() {
   const [health, setHealth] = useState<number>(MAX_HEALTH);
   const isRunning = health > 0;
 
-  const { enemies, killEnemy, removeEnemy } = useEnemies(isRunning);
+  const { enemies, killEnemy, removeEnemy, clearEnemies } =
+    useEnemies(isRunning);
 
   const handleWord = (word: string) => {
     if (!isRunning) return false;
@@ -32,6 +33,11 @@ export default function App() {
   const handleReachBottom = (id: string) => {
     removeEnemy(id);
     setHealth((health) => Math.max(0, health - 1));
+  };
+
+  const handleGameRestart = () => {
+    clearEnemies();
+    setHealth(MAX_HEALTH);
   };
 
   return (
@@ -55,7 +61,17 @@ export default function App() {
         <AttackField word={typedWord} />
       </div>
 
-      {!isRunning && <div className="game-over">Game Over</div>}
+      {!isRunning && (
+        <div className="game-over">
+          Game Over{" "}
+          <button
+            className="hover:cursor-pointer bg-slate-800 p-2"
+            onClick={handleGameRestart}
+          >
+            TRY AGAIN
+          </button>{" "}
+        </div>
+      )}
     </main>
   );
 }

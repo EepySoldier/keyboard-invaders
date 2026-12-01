@@ -5,6 +5,7 @@
   --ink: #e8e5de;
   --line: color-mix(in srgb, var(--ink) 20%, transparent);
   --ratio: 1.6;
+  --wrong: #b3261e;
 }
 
 body {
@@ -79,6 +80,38 @@ body {
   white-space: nowrap;
 }
 
+.attack-field .typed {
+  display: inline-block;
+}
+
+.attack-field.wrong {
+  color: var(--wrong);
+  border-bottom-color: var(--wrong);
+}
+
+.attack-field.wrong .typed {
+  animation: shake 300ms ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-0.25em);
+  }
+  40% {
+    transform: translateX(0.25em);
+  }
+  60% {
+    transform: translateX(-0.15em);
+  }
+  80% {
+    transform: translateX(0.15em);
+  }
+}
+
 .attack-field::after {
   content: "";
   display: inline-block;
@@ -109,4 +142,25 @@ body {
   font-size: 2em;
   text-transform: uppercase;
   letter-spacing: 0.15em;
+}
+
+.game-over .score {
+  font-size: 0.5em;
+  letter-spacing: normal;
+}
+
+.btn {
+  padding: 0.4em 1em;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.45em;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--bg);
 }

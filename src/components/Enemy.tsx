@@ -8,7 +8,7 @@ type Props = {
 export default function Enemy({ word, x, duration, onReachBottom }: Props) {
   return (
     <div
-      className="absolute uppercase"
+      className="enemy"
       style={{
         left: `${x}%`,
         animation: `fall ${duration}ms linear forwards`,

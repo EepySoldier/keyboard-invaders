@@ -1,10 +1,16 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import { MAX_WORD_LENGTH } from "@/dictionary";
 
-export function useTypedWord(onWord: (word: string) => boolean) {
+type Props = {
+  onWord: (word: string) => boolean;
+  isRunning: boolean;
+};
+
+export function useTypedWord({ onWord, isRunning }: Props) {
   const [typedWord, setTypedWord] = useState("");
 
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
+    if (!isRunning) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
     if (e.key === "Backspace") {
